@@ -14,7 +14,17 @@ class NewsScraper:
         }
 
     def extract(self, date):
-        
+        def get_main_content(response):
+            if not response or not getattr(response, "candidates", None):
+                return ""
+            candidate = response.candidates[0]
+            if not candidate or not getattr(candidate, "content", None):
+                return ""
+            parts = getattr(candidate.content, "parts", None)
+            if not parts:
+                return ""
+
+            return "".join(part.text for part in parts if hasattr(part, "text"))
 
         main_data = []
         self.base_url = self.base_url + f"&from-date={date}&to-date={date}"
